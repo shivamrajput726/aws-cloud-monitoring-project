@@ -1,0 +1,22 @@
+{
+  "AlarmName": "aws-devops-monitoring-cpu-high",
+  "AlarmDescription": "CPU > 70% on {{INSTANCE_ID}}",
+  "Namespace": "AWS/EC2",
+  "MetricName": "CPUUtilization",
+  "Dimensions": [
+    {
+      "Name": "InstanceId",
+      "Value": "{{INSTANCE_ID}}"
+    }
+  ],
+  "Statistic": "Average",
+  "Period": 300,
+  "EvaluationPeriods": 2,
+  "Threshold": 70,
+  "ComparisonOperator": "GreaterThanThreshold",
+  "TreatMissingData": "notBreaching",
+  "AlarmActions": [
+    "{{SNS_TOPIC_ARN}}"
+  ]
+}
+
